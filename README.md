@@ -96,13 +96,14 @@ $$
 
 ### 3.4 Load and support constraints
 
-The force is distributed among nodes using normalized compact weights. With r_i measured from the top loading point and a = 12 mm, the unnormalized weight is
+The force is distributed among nodes using normalized compact weights. With $r_i$ measured from the top loading point and $a = 12$ mm, the unnormalized weight is
 
 $$
-\widetilde{p}_i=\begin{cases}
-(1-r_i^2/a^2)^2,&r_i<a,\\
-0,&r_i\ge a.
-\end{cases}
+\widetilde{p}_i = \left(1-\frac{r_i^2}{a^2}\right)^2, \quad r_i < a
+$$
+
+$$
+\widetilde{p}_i = 0, \quad r_i \geq a
 $$
 
 $$
