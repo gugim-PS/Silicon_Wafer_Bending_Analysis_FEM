@@ -193,12 +193,38 @@ flowchart TD
     H --> I[Export stress and displacement contours and CSV files]
 ```
 
-## 5. Installation and execution
+
+## 5. Reference results
+
+The standalone solver reproduces the original 0.0682 N results.
+
+| Result | Value |
+| --- | ---: |
+| Maximum tensile principal stress, both surfaces | 1.687479 MPa |
+| Maximum stress location (x, y) | (0, -149.167) mm |
+| Maximum absolute nodal deflection | 0.481628 mm |
+| Maximum deflection location (x, y) | (0, 150) mm |
+| Load-weighted mean deflection | 0.476456 mm |
+| Left support reaction (+z sign) | -0.170066 N |
+| Right support reaction (+z sign) | -0.168904 N |
+| Bottom support reaction (+z sign) | +0.270770 N |
+
+### 5.1 Maximum principal tensile stress contour
+
+<img width="200" height="177" alt="image" src="https://github.com/user-attachments/assets/0e28e496-adc0-4c25-988d-5f3f7e09d627" />
+
+The peak occurs near the bottom central support. Colors represent element-level stresses; black isolines are based on area-weighted nodal averaging for visualization. The Max marker identifies the actual peak element, not a smoothed nodal value.
+
+
+
+## 6. Installation and execution
 
 Python 3 with NumPy, SciPy and Matplotlib is required.
 
 ```bash
-pip install -r requirements.txt
+numpy
+scipy
+matplotlib
 python wafer_bending_fem.py
 ```
 
@@ -210,7 +236,7 @@ python wafer_bending_fem.py --force 0.778 --mesh 2.5 --out results_0778N
 
 The output directory is `results/` by default.
 
-## 6. Assumptions and limitations
+## 7. Assumptions and limitations
 
 - The model uses linear small-deflection plate theory and an isotropic silicon approximation. Silicon crystal anisotropy is not represented.
 - The three support footprints are bilateral mean-displacement constraints; the radial depth of 3 mm is assumed. The mixed reaction signs indicate that passive same-side contact cannot sustain this load case without an additional retention mechanism. This is a restraint-model solution, not a verified physical contact solution.
@@ -219,6 +245,6 @@ The output directory is `results/` by default.
 - The reported deflection is the maximum among mesh vertices, not an independently optimized continuous-field extremum.
 - The larger 0.778 N case may exceed the small-deflection assumption; geometric nonlinear analysis is required to assess its physical accuracy.
 
-## 7. Reference formulation
+## 8. Reference formulation
 
 Kirchhoff–Love thin-plate bending theory and the nonconforming Morley triangular finite element. The implementation is consolidated from the original wafer bending calculation, retaining its mesh generation, stiffness assembly, support weighting, and stress recovery algorithms.
